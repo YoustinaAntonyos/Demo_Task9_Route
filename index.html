@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>ContactHub - Smart Contact Manager</title>
+</head>
+
+<body class="bg-body-tertiary">
+
+    <nav class="navbar navbar-expand-lg bg-white fixed-top">
+
+        <div class="container-lg">
+            <div class="left-nav d-flex align-items-center">
+                <div class="icon-nav p-10 bg-purple rounded-3 text-white me-2">
+                    <i class="fa-solid fa-address-book fs-5 pt-1"></i>
+                </div>
+                <div class="text-nav d-flex flex-column">
+                    <h3 class=" mb-0 fs-4 fw-bold pt-3">Contact<span class="text-purple">Hub</span></h3>
+                    <p class="text-muted fs-12">Smart Contact Manager</p>
+                </div>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                    <button class="btn btn-purple fw-bold fs-14 rounded-3 px-3" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                        <i class="fa-solid fa-plus me-2 text-white fs-14"></i>
+                        Add Contact</button>
+                    <i class="fa-solid fa-bell p-10 px-5 text-muted"> </i>
+                    <i class="fa-solid fa-gear p-10 pe-5 text-muted"></i>
+
+                    <div class="img-nav">
+                        <img src="images/image1.jpg" alt="Profile Image" class="rounded-3" width="40" height="40">
+                    </div>
+                </ul>
+
+            </div>
+        </div>
+
+  
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="exampleModalLabel">Add New Contact</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- ... -->
+            <div class="d-flex flex-column align-items-center mb-3">
+                <div class="icon-form bg-blue rounded-circle d-flex align-items-center justify-content-center">
+                    <i class="fa-solid fa-user fs-1 text-white"></i>
+                </div>
+                <button class="btn btn-light mt-2 mb-3 fs-14"><i class="fa-solid fa-camera me-2"></i>Change
+                    Photo</button>
+            </div>
+        <form>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Full Name <span class="text-danger">*</span></label>
+                    <input id="name" oninput="validateForm(this)" type="text" class="form-control fs-14" placeholder="Enter full name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Phone Number <span class="text-danger">*</span></label>
+                    <input id="phone" oninput="validateForm(this)" type="text" class="form-control fs-14" placeholder="e.g., 01012345678" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Email Address</label>
+                    <input id="mail" oninput="validateForm(this)"  class="form-control fs-14" placeholder="name@example.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Address</label>
+                    <input id="address" oninput="validateForm(this)" type="text" class="form-control fs-14" placeholder="Enter address">
+                </div>
+                <div class="mb-3">
+                    <label for="group " class="form-label fs-14">Group</label>
+                    <select class="form-select fs-14" id="group" name="group">
+                        <option selected>Select a group</option>
+                        <option value="family">Family</option>
+                        <option value="friends">Friends</option>
+                        <option value="work">Work</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="notes" class="form-label fs-14">Notes</label>
+                    <textarea class="form-control fs-14" id="notes" name="notes" rows="3"
+                        placeholder="Add notes about this contact"></textarea>
+                </div>
+                <div class="mb-3 d-flex align-items-center gap-4">
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="favorite" name="favorite">
+                        <label class="form-check-label ms-2 fs-14" for="favorite">
+                            <i class="fa-solid fa-star text-warning fs-14"></i> Favorite
+                        </label>
+                    </div>
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="emergency" name="emergency">
+                        <label class="form-check-label ms-2 fs-14" for="emergency">
+                            <i class="fa-solid fa-heart-pulse text-danger fs-14"></i> Emergency
+                        </label>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="reset" class="btn btn-light px-5 py-2 fs-14 fw-bold text-muted"
+                        id="cancel">Cancel</button>
+                    <button type="button" id="saveContact" onclick="addContact()" class="btn btn-purple px-5 py-2 fs-14 fw-bold">
+                        <i class="fa-solid fa-check me-2"  ></i>Save Contact</button>
+                </div>
+            </form>
+      </div>
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+
+<!-- Vertically centered modal -->
+<!-- <div id="exampleModal" class="modal-dialog modal-dialog-centered">
+  ...
+</div> -->
+
+<!-- Vertically centered scrollable modal -->
+<!-- <div id="exampleModal" class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  ...
+</div> -->
+
+        <!-- <div id="myModal" class="modal-content bg-white p-4 rounded-4 shadow-lg"
+            style="width: 100%; max-width: 500px; position: relative; overflow-y: auto; max-height: 90vh;">
+            <button id="closeAddContactModal"
+                style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.5rem; color: #888; z-index: 2;">&times;</button>
+            <h2 class="fw-bold mb-4 fs-5">Add New Contact</h2>
+            <div class="d-flex flex-column align-items-center mb-3">
+                <div class="bg-blue rounded-circle d-flex align-items-center justify-content-center"
+                    style="width: 100px; height: 100px;">
+                    <i class="fa-solid fa-user fs-1 text-white"></i>
+                </div>
+                <button class="btn btn-light mt-2 mb-3 fs-14"><i class="fa-solid fa-camera me-2"></i>Change
+                    Photo</button>
+            </div>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Full Name <span class="text-danger">*</span></label>
+                    <input id="name" type="text" class="form-control fs-14" placeholder="Enter full name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Phone Number <span class="text-danger">*</span></label>
+                    <input id="phone" type="text" class="form-control fs-14" placeholder="e.g., 01012345678" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Email Address</label>
+                    <input id="mail" type="email" class="form-control fs-14" placeholder="name@example.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fs-14">Address</label>
+                    <input id="address" type="text" class="form-control fs-14" placeholder="Enter address">
+                </div>
+                <div class="mb-3">
+                    <label for="group " class="form-label fs-14">Group</label>
+                    <select class="form-select fs-14" id="group" name="group">
+                        <option selected>Select a group</option>
+                        <option value="family">Family</option>
+                        <option value="friends">Friends</option>
+                        <option value="work">Work</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="notes" class="form-label fs-14">Notes</label>
+                    <textarea class="form-control fs-14" id="notes" name="notes" rows="3"
+                        placeholder="Add notes about this contact"></textarea>
+                </div>
+                <div class="mb-3 d-flex align-items-center gap-4">
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="favorite" name="favorite">
+                        <label class="form-check-label ms-2 fs-14" for="favorite">
+                            <i class="fa-solid fa-star text-warning fs-14"></i> Favorite
+                        </label>
+                    </div>
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" id="emergency" name="emergency">
+                        <label class="form-check-label ms-2 fs-14" for="emergency">
+                            <i class="fa-solid fa-heart-pulse text-danger fs-14"></i> Emergency
+                        </label>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="reset" class="btn btn-light px-5 py-2 fs-14 fw-bold text-muted"
+                        id="cancel">Cancel</button>
+                    <button type="submit" class="btn btn-purple px-5 py-2 fs-14 fw-bold"><i
+                            class="fa-solid fa-check me-2" id="saveContact"></i>Save Contact</button>
+                </div>
+            </form>
+        </div> -->
+
+    </nav>
+
+
+    <main>
+        <section class="container pt-5 mt-5">
+            <div class="row pt-5 pb-3">
+                <div class="col-lg-4">
+                    <div class="card mb-4 rounded-4 shadow-sm">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-card bg-blue rounded-3 p-10 me-3">
+                                <i class="fa-solid fa-users fs-6 text-white"></i>
+                            </div>
+                            <div class="card-info pt-1">
+                                <p class="mb-0 text-uppercase fs-12 text-muted">Total</p>
+                                <h3 class="fs-4 fw-bold">3</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card mb-4 rounded-4 shadow-sm">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-card bg-orange rounded-3 p-10 me-3">
+                                <i class="fa-solid fa-star fs-6 text-white"></i>
+                            </div>
+                            <div class="card-info pt-1">
+                                <p class="mb-0 text-uppercase fs-12 text-muted">Favorites</p>
+                                <h3 class="fs-4 fw-bold">2</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card mb-4 rounded-4 shadow-sm">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-card bg-red rounded-3 p-10 me-3">
+                                <i class="fa-solid fa-heart-pulse fs-6 text-white"></i>
+                            </div>
+                            <div class="card-info pt-1">
+                                <p class="mb-0 text-uppercase fs-12 text-muted">Emergency</p>
+                                <h3 class="fs-4 fw-bold">2</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-9">
+                    <h3 class=" fw-bold ">All Contacts</h3>
+                    <p class="text-muted fs-14">Manage and organize your 3 contacts</p>
+                    <div class="search-container">
+                        <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input oninput="search()" id="searchInput" type="text" class="search-input" placeholder="Search by name, phone, or email...">
+                    </div>
+                    <div class="row">
+                        <div id="rowData" class="row p-5 mt-5 g-4"></div>
+
+                    </div>
+                    <!-- <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-4 rounded-4 shadow-sm">
+                                <div class="card-body ">
+                                    <div class="contact d-flex align-items-center">
+                                        <div class="icon-card bg-blue rounded-4 py-3 px-4 me-3">
+                                            <h4 class="fw-bold text-white fs-5 ">J</h4>
+                                        </div>
+                                        <div class="card-info pt-1">
+                                            <h5 class="mb-0 fw-bold fs-6">John Doe</h5>
+                                            <div class="contact-details d-flex align-items-center mt-1">
+                                                <div class="icon-contact bg-light-blue rounded-3 p-1 me-2">
+                                                    <i class="fa-solid fa-phone fs-14 me-1 ms-1 text-blue"></i>
+                                                </div>
+                                                <p class="mb-0 text-muted fs-14">01200225586</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="email-sec d-flex align-items-center mt-2">
+                                        <div class="icon-email bg-light-purple rounded-3 p-1 me-2 mt-1">
+                                            <i class="fa-solid fa-envelope fs-14 me-1 ms-1 text-purple"></i>
+                                        </div>
+                                        <p class="mb-0 text-muted fs-14 mt-1">kkkkk@gmali.com</p>
+                                    </div>
+
+                                    <div class="address-sec d-flex align-items-center mt-2">
+                                        <div class="icon-email bg-light-green rounded-3 p-1 me-2 mt-1">
+                                            <i class="fa-solid fa-location-dot fs-14 me-1 ms-1 text-green"></i>
+                                        </div>
+                                        <p class="mb-0 text-muted fs-14 mt-1">abdlew</p>
+                                    </div>
+                                    <div class="groub">
+                                        <span class="badge bg-light-blue text-blue me-1 mt-2 p-2">Family</span>
+                                    </div>
+
+                                </div>
+                                <div
+                                    class="quick-icons p-3 bg-light rounded-bottom-4 shadow-sm d-flex justify-content-between">
+                                    <div class="phone-mail d-flex align-items-center">
+                                        <div class="icon-contact bg-light-green rounded-3 p-1 me-2">
+                                            <i class="fa-solid fa-phone fs-14 me-1 ms-1 text-green"></i>
+                                        </div>
+                                        <div class="icon-contact bg-light-purple rounded-3 p-1 me-2">
+                                            <i class="fa-solid fa-envelope fs-14 me-1 ms-1 text-purple"></i>
+                                        </div>
+                                    </div>
+                                    <div class="other-icons d-flex align-items-center">
+                                        <div class="icon-contact bg-warning bg-opacity-10 rounded-3 p-1 me-2">
+                                            <i class="fa-solid fa-star fs-14 me-1 ms-1 text-warning"></i>
+                                        </div>
+                                        <div class="icon-contact bg-danger bg-opacity-10 rounded-3 p-1 me-2">
+                                            <i class="fa-solid fa-heart-pulse text-danger fs-14 me-1 ms-1"></i>
+                                        </div>
+                                        <div class="icon-contact bg-light rounded-3 p-1 me-2">
+                                            <i class="fa-solid fa-pen fs-14 me-1 ms-1 text-muted"></i>
+                                        </div>
+                                        <div class="icon-contact bg-light rounded-3 p-1 me-2">
+                                            <i class="fa-solid fa-trash fs-14 me-1 ms-1 text-muted"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div> -->
+
+                </div>
+                <div class="col-lg-3">
+                    <div class="card mb-4 rounded-4 shadow-sm">
+                        <div class="card-body bg-warning bg-opacity-10 rounded-top-4">
+                            <div class="fav-div d-flex align-items-center">
+                                <div class="icon-card bg-orange rounded-3 p-2 me-3">
+                                    <i class="fa-solid fa-star fs-14 text-white"></i>
+                                </div>
+                                <div class="card-info pt-1">
+                                    <h3 class="fs-6 fw-bold mb-1 mt-1">Favorites</h3>
+                                    <p class=" fs-12 text-muted">Quick access to starred contacts</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                class="fav-div d-flex align-items-center justify-content-between bg-light p-2 rounded-2">
+                                <div class="right d-flex align-items-center">
+                                    <div class="icon-card bg-blue rounded-3 py-2 px-3 me-3">
+                                        <h4 class="fw-bold text-white fs-6 pt-1 ">J</h4>
+                                    </div>
+                                    <div class="card-info ">
+                                        <h3 class="fs-6 fw-bold mb-0 mt-3">John Doe</h3>
+                                        <p class=" fs-12 text-muted">01200225586</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon-contact bg-light-green rounded-3 p-1 me-2">
+                                        <i class="fa-solid fa-phone fs-14 me-1 ms-1 text-green"></i>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4 rounded-4 shadow-sm">
+                        <div class="card-body bg-danger bg-opacity-10 rounded-top-4">
+                            <div class="fav-div d-flex align-items-center">
+                                <div class="icon-card bg-red rounded-3 p-2 me-3">
+                                    <i class="fa-solid fa-heart-pulse fs-14 text-white"></i>
+                                </div>
+                                <div class="card-info pt-1">
+                                    <h3 class="fs-6 fw-bold mb-1 mt-1">Emergency</h3>
+                                    <p class=" fs-12 text-muted">Important contacts for urgent calls</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div
+                                class="fav-div d-flex align-items-center justify-content-between bg-light p-2 rounded-2">
+                                <div class="right d-flex align-items-center">
+                                    <div class="icon-card bg-blue rounded-3 py-2 px-3 me-3">
+                                        <h4 class="fw-bold text-white fs-6 pt-1 ">J</h4>
+                                    </div>
+                                    <div class="card-info ">
+                                        <h3 class="fs-6 fw-bold mb-0 mt-3">John Doe</h3>
+                                        <p class=" fs-12 text-muted">01200225586</p>
+                                    </div>
+                                </div>
+                                <div class="left">
+                                    <div class="icon-contact bg-danger bg-opacity-10 rounded-3 p-1 me-2">
+                                        <i class="fa-solid fa-phone fs-14 me-1 ms-1 text-danger"></i>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
