@@ -1,101 +1,3 @@
-// // Show Add Contact Modal
-// function showAddContactModal() {
-//     // Create modal overlay
-//     const modalOverlay = document.createElement('div');
-//     modalOverlay.id = 'addContactModalOverlay';
-//     modalOverlay.style.position = 'fixed';
-//     modalOverlay.style.top = 0;
-//     modalOverlay.style.left = 0;
-//     modalOverlay.style.width = '100vw';
-//     modalOverlay.style.height = '100vh';
-//     modalOverlay.style.background = 'rgba(0,0,0,0.4)';
-//     modalOverlay.style.display = 'flex';
-//     modalOverlay.style.alignItems = 'center';
-//     modalOverlay.style.justifyContent = 'center';
-//     modalOverlay.style.zIndex = 9999;
-
-
-//     // modalOverlay.innerHTML = `
-//     // // <div class="modal-content bg-white p-4 rounded-4 shadow-lg" style="width: 100%; max-width: 500px; position: relative; overflow-y: auto; max-height: 90vh;">
-//     // //     <button id="closeAddContactModal" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.5rem; color: #888; z-index: 2;">&times;</button>
-//     // //     <h2 class="fw-bold mb-4 fs-5">Add New Contact</h2>
-//     // //     <div class="d-flex flex-column align-items-center mb-3">
-//     // //         <div class="bg-blue rounded-circle d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
-//     // //             <i class="fa-solid fa-user fs-1 text-white"></i>
-//     // //         </div>
-//     // //         <button class="btn btn-light mt-2 mb-3 fs-14"><i class="fa-solid fa-camera me-2"></i>Change Photo</button>
-//     // //     </div>
-//     // //     <form>
-//     // //         <div class="mb-3">
-//     // //             <label class="form-label fs-14">Full Name <span class="text-danger">*</span></label>
-//     // //             <input id="name" type="text" class="form-control fs-14" placeholder="Enter full name" required>
-//     // //         </div>
-//     // //         <div class="mb-3">
-//     // //             <label class="form-label fs-14">Phone Number <span class="text-danger">*</span></label>
-//     // //             <input id="phone" type="text" class="form-control fs-14" placeholder="e.g., 01012345678" required>
-//     // //         </div>
-//     // //         <div class="mb-3">
-//     // //             <label class="form-label fs-14">Email Address</label>
-//     // //             <input id="mail" type="email" class="form-control fs-14" placeholder="name@example.com">
-//     // //         </div>
-//     // //         <div class="mb-3">
-//     // //             <label class="form-label fs-14">Address</label>
-//     // //             <input id="address" type="text" class="form-control fs-14" placeholder="Enter address">
-//     // //         </div>
-//     // //         <div class="mb-3">
-//     // //             <label for="group " class="form-label fs-14">Group</label>
-//     // //             <select class="form-select fs-14" id="group" name="group">
-//     // //                 <option selected>Select a group</option>
-//     // //                 <option value="family">Family</option>
-//     // //                 <option value="friends">Friends</option>
-//     // //                 <option value="work">Work</option>
-//     // //             </select>
-//     // //         </div>
-//     // //         <div class="mb-3">
-//     // //             <label for="notes" class="form-label fs-14">Notes</label>
-//     // //             <textarea class="form-control fs-14" id="notes" name="notes" rows="3" placeholder="Add notes about this contact"></textarea>
-//     // //         </div>
-//     // //         <div class="mb-3 d-flex align-items-center gap-4">
-//     // //             <div class="form-check d-flex align-items-center">
-//     // //                 <input class="form-check-input" type="checkbox" id="favorite" name="favorite">
-//     // //                 <label class="form-check-label ms-2 fs-14" for="favorite">
-//     // //                     <i class="fa-solid fa-star text-warning fs-14"></i> Favorite
-//     // //                 </label>
-//     // //             </div>
-//     // //             <div class="form-check d-flex align-items-center">
-//     // //                 <input class="form-check-input" type="checkbox" id="emergency" name="emergency">
-//     // //                 <label class="form-check-label ms-2 fs-14" for="emergency">
-//     // //                     <i class="fa-solid fa-heart-pulse text-danger fs-14"></i> Emergency
-//     // //                 </label>
-//     // //             </div>
-//     // //         </div>
-//     // //         <div class="d-flex justify-content-between mt-4">
-//     // //             <button type="reset" class="btn btn-light px-5 py-2 fs-14 fw-bold text-muted" id="cancel">Cancel</button>
-//     // //             <button type="submit" class="btn btn-purple px-5 py-2 fs-14 fw-bold"><i class="fa-solid fa-check me-2" id="saveContact"></i>Save Contact</button>
-//     // //         </div>
-//     // //     </form>
-//     // // </div>
-//     // `;
-
-//     document.body.appendChild(modalOverlay);
-
-//     // Close modal on click X or outside
-//     document.getElementById('closeAddContactModal').onclick = function () {
-//         modalOverlay.remove();
-//     };
-//     modalOverlay.onclick = function (e) {
-//         if (e.target === modalOverlay) modalOverlay.remove();
-//     };
-// }
-
-// // Attach event to Add Contact button after DOM loads
-// document.addEventListener('DOMContentLoaded', function () {
-//     const addContactBtn = document.querySelector('.btn.btn-purple');
-//     if (addContactBtn) {
-//         addContactBtn.addEventListener('click', showAddContactModal);
-//     }
-// });
-
 // push on git
 
 
@@ -111,6 +13,18 @@ var searchInput = document.getElementById("searchInput");
 var emergency = document.getElementById("emergency");
 var saveContact = document.getElementById("saveContact");
 var rowData = document.getElementById("rowData");
+var updateBtn = document.getElementById("updateBtn");
+
+var sessionTotal = 0;
+var total = document.getElementById("total");
+
+
+
+
+if (localStorage.getItem("totalContacts") !== null) {
+    sessionTotal = parseInt(localStorage.getItem("totalContacts"), 10) || 0;
+    if (total) total.textContent = sessionTotal;
+}
 
 var contactList;
 var indexAfterUpdate;
@@ -176,11 +90,17 @@ function addContact() {
         };
 
         contactList.push(contacts);
-        // console.log(contactList);
         localStorage.setItem("contacts", JSON.stringify(contactList));
         clearForm();
         displayContacts(contactList);
 
+        // Increment session total and update UI
+        sessionTotal += 1;
+        localStorage.setItem("totalContacts", sessionTotal);
+        if (total) {
+            total.textContent = sessionTotal;
+        }
+        console.log("Session total contacts added:", sessionTotal);
     }
 
 }
@@ -191,7 +111,7 @@ function clearForm() {
     phoneInput.value = null;
     mailInput.value = null;
     addressInput.value = null;
-    productImageInput.value = null;
+    // productImageInput.value = null;
     groupInput.value = null;
 
 }
@@ -259,7 +179,7 @@ function displayContacts(array) {
                                       
 
                                         <div class="icon-contact bg-light rounded-3 p-1 me-2">
-                                            <i class="fa-solid fa-pen fs-14 me-1 ms-1 text-muted" onclick="setContactForUpdate(${i})"></i>
+                                            <i class="fa-solid fa-pen fs-14 me-1 ms-1 text-muted" onclick="setContactForUpdate(${i})" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal"></i>
                                         </div>
                                         <div class="icon-contact bg-light rounded-3 p-1 me-2">
                                             <i class="fa-solid fa-trash fs-14 me-1 ms-1 text-muted" onclick="deleteContact(${i})"></i>
@@ -293,9 +213,9 @@ function deleteContact(index) {
     }).then((result) => {
 
         if (result.isConfirmed) {
-            productList.splice(index, 1);
-            localStorage.setItem("products", JSON.stringify(productList));
-            displayProducts(productList);
+            contactList.splice(index, 1);
+            localStorage.setItem("contacts", JSON.stringify(contactList));
+            displayContacts(contactList);
             Swal.fire({
                 title: "Deleted!",
                 text: "Your file has been deleted.",
@@ -320,14 +240,22 @@ function search() {
 
 //update contact function
 function setContactForUpdate(index) {
+
+    console.log("edit index: ", index);
+    console.log("contactList: ", contactList);
+    
     indexAfterUpdate = index;
     nameInput.value = contactList[index].fullName;
     phoneInput.value = contactList[index].phoneNumber;
     mailInput.value = contactList[index].mailAddress;
     addressInput.value = contactList[index].addressCity;
+
+    console.log("after: ", nameInput.value);
+    
+
     // productImageInput.value = contactList[index].image;
-    // addBtn.classList.add("d-none");
-    // saveBtn.classList.remove("d-none");
+    updateBtn.classList.remove("d-none");
+    saveContact.classList.add("d-none");
 }
 
 function updateProduct() {
@@ -339,8 +267,8 @@ function updateProduct() {
     displayContacts(contactList);
     localStorage.setItem("contacts", JSON.stringify(contactList));
     clearForm();
-    // addBtn.classList.remove("d-none");
-    // saveBtn.classList.add("d-none");
+    updateBtn.classList.add("d-none");
+    saveContact.classList.remove("d-none");
 }
 
 
@@ -351,9 +279,9 @@ function validateForm(element) {
 
     // console.log(element.id);
     var regex = {
-        name: /^[A-Z][a-z]{3,8}$/,
-        phone: /^\d+(\.\d{1,2})?$/,
-        mail: /^[A-Z][a-z]{3,8}$/,
+        name: /^[A-Z][a-z]{3,15}$/,
+        phone:/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/,
+        mail: /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/,
         address: /^.{10,100}$/,
         // productImage: /\.(jpg|jpeg|png|gif)$/
     }
@@ -363,12 +291,12 @@ function validateForm(element) {
     if (regex[element.id].test(element.value)) {
         element.classList.add("is-valid");
         element.classList.remove("is-invalid");
-        // element.nextElementSibling.classList.add("d-none");
+        element.nextElementSibling.classList.add("d-none");
         return true;
     } else {
         element.classList.add("is-invalid");
         element.classList.remove("is-valid");
-        // element.nextElementSibling.classList.remove("d-none");
+        element.nextElementSibling.classList.remove("d-none");
         return false;
     }
 
